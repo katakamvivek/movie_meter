@@ -1,0 +1,15 @@
+runs/
+.env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+*.egg-info/
+.venv/
+venv/
+.DS_Store
+.idea/
+.vscode/
+.claude/
+*.log

@@ -1,0 +1,51 @@
+<div style="position: relative; width: 100%; min-height: 480px; border-radius: 12px; overflow: hidden; background-image: url('{{ movie.poster_url }}'); background-size: cover; background-position: center; background-color: #1a1a2e; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,{{ overlay.top }}) 0%, rgba(0,0,0,{{ overlay.middle }}) 50%, rgba(0,0,0,{{ overlay.bottom }}) 100%);"></div>
+
+  <div style="position: relative; padding: 1.5rem; color: #ffffff;">
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+      <div>
+        <h2 style="margin: 0 0 6px; color: #ffffff; font-size: 26px; font-weight: 500;">{{ movie.title }}</h2>
+        <p style="font-size: 13px; color: rgba(255,255,255,0.85); margin: 0;">
+          Releases {{ movie.release_date_display }}{% if movie.language %} · {{ movie.language }}{% endif %}{% if movie.genre %} · {{ movie.genre }}{% endif %}
+        </p>
+      </div>
+      <div style="background: rgba(255,255,255,0.95); color: {{ tier.color }}; padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; white-space: nowrap; margin-left: 12px;">
+        {{ tier.label }}
+      </div>
+    </div>
+
+    <p style="font-size: 12px; color: rgba(255,255,255,0.78); margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.5px;">
+      YouTube pulse · last 21 days
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.25rem;">
+      {% for metric in headline_metrics %}
+      <div style="background: rgba(0,0,0,0.6); border: 0.5px solid rgba(255,255,255,0.18); border-radius: 8px; padding: 14px;">
+        <p style="font-size: 12px; color: rgba(255,255,255,0.78); margin: 0 0 6px;">{{ metric.label }}</p>
+        <p style="font-size: 22px; font-weight: 500; margin: 0; color: #ffffff;">{{ metric.value }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if breakdown_rows %}
+    <div style="background: rgba(0,0,0,0.6); border: 0.5px solid rgba(255,255,255,0.18); border-radius: 8px; padding: 14px 16px; margin-bottom: 1rem;">
+      <p style="font-size: 12px; color: rgba(255,255,255,0.78); margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.5px;">Breakdown</p>
+      <table style="width: 100%; font-size: 13px; color: #ffffff; border-collapse: collapse;">
+        {% for row in breakdown_rows %}
+        <tr {% if not loop.last %}style="border-bottom: 0.5px solid rgba(255,255,255,0.15);"{% endif %}>
+          <td style="padding: 7px 0; color: rgba(255,255,255,0.85);">{{ row.label }}</td>
+          <td style="padding: 7px 0; text-align: right; font-weight: 500;">{{ row.value }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% endif %}
+
+    <p style="font-size: 11px; color: rgba(255,255,255,0.65); margin: 0;">
+      Stats as of {{ run_date_display }} · {{ days_to_release }} day{{ 's' if days_to_release != 1 else '' }} to release · Source: YouTube Data API · Image used for editorial purposes
+    </p>
+
+  </div>
+</div>
