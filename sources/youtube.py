@@ -212,21 +212,24 @@ def fetch_movie_videos(
     # Fetch full stats for all discovered videos
     all_videos = client.fetch_statistics(all_videos)
 
+    # Official trailer always survives both filters regardless of title or duration
+    trailer_id = _extract_video_id(movie.get("official_trailer_url", "") or "")
+
     # Filter: keep only videos whose title matches at least one filter keyword
     filter_keywords = [kw.lower() for kw in movie.get("filter_keywords", [])]
     if filter_keywords:
         before = len(all_videos)
         all_videos = [
             v for v in all_videos
-            if any(kw in v["title"].lower() for kw in filter_keywords)
+            if v["id"] == trailer_id or any(kw in v["title"].lower() for kw in filter_keywords)
         ]
         dropped = before - len(all_videos)
         if dropped:
             log.info("Filtered out %d unrelated videos for %s (%d remaining)", dropped, movie["title"], len(all_videos))
 
-    # Filter: drop shorts and videos under 2 minutes
+    # Filter: drop shorts and videos under 2 minutes (official trailer is exempt)
     before = len(all_videos)
-    all_videos = [v for v in all_videos if v.get("duration_seconds", 999) >= 120]
+    all_videos = [v for v in all_videos if v["id"] == trailer_id or v.get("duration_seconds", 999) >= 120]
     dropped = before - len(all_videos)
     if dropped:
         log.info("Filtered out %d short videos (<2 min) for %s (%d remaining)", dropped, movie["title"], len(all_videos))
