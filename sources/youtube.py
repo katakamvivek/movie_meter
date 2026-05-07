@@ -199,15 +199,14 @@ def fetch_movie_videos(
         elif not trailer:
             log.warning("Could not fetch trailer for %s from %s", movie["title"], trailer_url)
 
-    # Search queries + hashtags — two passes per term: popular first, then recent
+    # Search queries + hashtags — single pass sorted by view count
     search_terms = movie.get("hashtags", []) + movie.get("youtube_queries", [])
-    for order in ("viewCount", "date"):
-        for term in search_terms:
-            results = client.search_videos(term, published_after, order=order)
-            for v in results:
-                if v["id"] not in seen_ids:
-                    all_videos.append(v)
-                    seen_ids.add(v["id"])
+    for term in search_terms:
+        results = client.search_videos(term, published_after, order="viewCount")
+        for v in results:
+            if v["id"] not in seen_ids:
+                all_videos.append(v)
+                seen_ids.add(v["id"])
 
     # Fetch full stats for all discovered videos
     all_videos = client.fetch_statistics(all_videos)
